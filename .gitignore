@@ -1,0 +1,43 @@
+# === LocalStack & Docker ===
+# Mengabaikan data persisten dan volume dari container LocalStack
+localstack_data/
+volume/
+
+# === Python Cache ===
+# Mengabaikan file compile Python agar tidak mengotori commit
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# === Virtual Environment (Jika ada) ===
+# Mengabaikan environment lokal jika kamu membuatnya
+venv/
+.venv/
+env/
+
+# === Deployment Package ===
+# File ZIP hasil kompresi tidak perlu di-push karena ukurannya besar
+# dan selalu berubah setiap kali kamu memperbarui kode
+lambda.zip
+
+# === Lambda Dependencies ===
+# Mengabaikan semua library/dependensi pihak ketiga (seperti Pillow) di dalam folder lambda,
+# KECUALI file kode utama kamu (lambda_function.py).
+lambda/*
+!lambda/lambda_function.py
+
+# === Files & Images Pengujian ===
+# Mengabaikan gambar tiruan yang kamu gunakan untuk tes lokal
+test.png
+*.jpg
+*.jpeg
+*.png
+
+# === OS & IDE Specific ===
+# Mengabaikan file bawaan Windows atau VS Code
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

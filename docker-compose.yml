@@ -1,0 +1,12 @@
+services:
+  localstack:
+    container_name: localstack_image_processor
+    image: localstack/localstack:3.5.0
+    ports:
+      - "127.0.0.1:4566:4566"            # Edge port untuk semua layanan LocalStack
+    environment:
+      - SERVICES=s3,lambda              # Kita hanya butuh S3 dan Lambda
+      - AWS_DEFAULT_REGION=us-east-1
+    volumes:
+      - "./localstack_data:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock" # Dibutuhkan agar Lambda bisa berjalan di dalam LocalStack
